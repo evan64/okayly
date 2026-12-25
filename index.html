@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Okayly</title>
+<meta name="description" content="A gentler way to get through the day.">
+<meta property="og:title" content="Okayly">
+<meta property="og:description" content="A gentler way to get through the day.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@1,400&family=Figtree:wght@500;600;700&family=Inter:wght@400;500;600&family=Shantell+Sans:wght@400;500&display=swap" rel="stylesheet">
+<!-- Visual language adapted from the Todoist analysis in VoltAgent/awesome-design-md (analysis by getdesign.md, https://getdesign.md/license). Not affiliated with Todoist. Okayly is fictional. -->
+<style>
+/* one palette, fixed in both themes: the day darkens by scrolling, not by setting */
+:root{color-scheme:light;--red:#e34432;--lip:#ffb399;--canvas:#fefdfc;--peach:#fff6f0;--mint:#ebf5f0;--butter:#fff5db;--tint:#ffefe5;--ink:#25221e;--mute:#6f6c69;--line:#d8d7d6;--bone:#e9dfd2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#050304;color:var(--ink);font:500 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,Inter,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,58px)}h2{font-size:clamp(31px,4.6vw,46px)}h3{font-size:20px;line-height:1.3}
+p{margin:0;max-width:62ch}
+.me{font-family:"Shantell Sans","Comic Sans MS",cursive;font-weight:400;font-size:19px;line-height:1.55}
+.band{padding:clamp(80px,12vw,150px) max(6vw,20px)}.in{max-width:1160px;margin:auto}
+.lead{font-size:20px;color:var(--mute);margin-top:18px}
+.scene{position:relative}.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg{display:block}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #0f66ae;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#nav{position:fixed;z-index:50;inset:0 0 auto;display:flex;align-items:center;gap:10px 16px;padding:10px max(3vw,14px);background:var(--nb,#fefdfc);color:var(--ni,#25221e);transition:background .8s,color .8s;font-size:15px}
+#nav b{font:600 21px Figtree,sans-serif;margin-right:auto}
+#nav span{font-variant-numeric:tabular-nums;white-space:nowrap}
+#nav button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:color-mix(in srgb,currentColor 9%,transparent);font-weight:600;white-space:nowrap}
+#bat{display:inline-flex;align-items:center;gap:7px}#bat i{width:26px;height:12px;border:1.5px solid;border-radius:4px;padding:1.5px}#bat i::before{content:"";display:block;height:100%;width:var(--b,80%);background:currentColor;border-radius:1px;transition:width .6s}
+@media(max-width:560px){#nav{gap:8px;font-size:14px}#nav b{font-size:18px}#nav button{padding:0 10px}#bat em{display:none}}@media(max-width:350px){#bat{display:none!important}}#bat em{font-style:normal}
+#hero{background:var(--canvas);padding-top:120px;min-height:100vh;display:grid;align-items:center}
+#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center;width:100%}
+@media(max-width:820px){#hero .in{grid-template-columns:minmax(0,1fr)}}
+.cta{display:inline-block;margin-top:30px;min-height:60px;padding:0 26px;border:0;border-radius:15px;background:var(--red);color:#fff;font-weight:600;font-size:18.5px;box-shadow:0 5px 0 var(--lip)}.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lip)}
+#pic{position:relative;border-radius:15px;overflow:hidden;background:#ffe3d1;aspect-ratio:1/1.02}
+#pic>svg{position:absolute;inset:0;width:100%;height:100%}
+#pic .pip{position:absolute;width:52%;left:24%;top:7%}
+.card{background:#fff;border:1px solid #e4e4e4;border-radius:10px}
+#pic .card{position:absolute;left:9%;right:9%;bottom:6%;padding:8px 18px 12px}
+.row{display:flex;gap:12px;align-items:center;width:100%;min-height:46px;border:0;border-bottom:1px solid #efeeed;background:none;text-align:left;padding:7px 0;font-size:16px;font-weight:500;line-height:1.35}
+.row:last-child{border:0}.row::before{content:"";flex:none;width:20px;height:20px;border:2px solid currentColor;opacity:.5;border-radius:50%}
+.row[aria-pressed=true]{color:#8b8784;text-decoration:line-through}.row[aria-pressed=true]::before{background:var(--red);border-color:var(--red);opacity:1}
+.row small{margin-left:auto;font-size:13px;color:var(--red);white-space:nowrap}
+</style>
+<header id="nav"><b>Okayly</b><span id="clk">7:40 am</span><span id="bat"><i></i><em id="bt">80%</em></span><button id="snd" aria-pressed="false">Sound off</button><button id="calm" aria-pressed="false">Turn it down</button></header>
+
+<main>
+<section id="hero" class="band" data-t="7:40 am" data-b="80" data-n="#fefdfc,#25221e"><div class="in">
+<div><h1 id="h">A gentler way to get through the day.</h1>
+<p class="lead" id="hl">Okayly turns a big, loud day into small, friendly steps. Pip keeps you company the whole way.</p>
+<button class="cta" id="go">Start the day</button></div>
+<div id="pic"><svg viewBox="0 0 500 510" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffd9bf"/><stop offset="1" stop-color="#fff3df"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h500v510H0z"/><path fill="#f7c3a2" d="M0 260q120-70 260-20t240-20v290H0z"/><path fill="#cfe3c9" d="M0 320q160-80 310-20t190-10v220H0z"/><path fill="#a9caa0" d="M0 390q200-90 500-10v130H0z"/></svg>
+<div class="pip" data-s="0"></div><div class="card" id="hl1"></div></div>
+</div></section>
+
+<style>
+#shower{background:var(--canvas)}
+#steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;list-style:none;margin:46px 0 0;padding:0}
+#steps li{padding:18px 20px;border-radius:15px;background:var(--mint);line-height:1.45}
+#steps li:nth-child(n+6){background:var(--butter)}#steps li:nth-child(n+12){background:var(--tint)}
+.note{margin-top:44px;color:#8a3a2c}
+</style>
+<section id="shower" class="band" data-t="7:52 am" data-b="74" data-n="#fefdfc,#25221e"><div class="in">
+<h2>Every task, broken into steps.</h2><p class="lead">You typed “shower”. Here it is, nice and small.</p>
+<ol id="steps"></ol><p class="me note">Everybody else has this as one thing. I checked.</p>
+</div></section>
+
+<style>
+#tag{background:var(--butter);overflow:hidden}
+#tag .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center}
+@media(max-width:760px){#tag .in{grid-template-columns:minmax(0,1fr)}}
+#tag svg{width:min(100%,460px);margin:auto}
+</style>
+<section id="tag" class="band" data-t="8:25 am" data-b="66" data-n="#fff5db,#25221e"><div class="in">
+<div><h2>Get dressed with confidence.</h2><p class="lead">Pip suggests an outfit, based on the weather and on what people expect.</p>
+<p class="me note">There is a tag in the collar. I cut it out, and now there’s where the tag was. I will be able to feel it at two o’clock. I will be able to feel it while someone is telling me something important.</p></div>
+<svg viewBox="0 0 460 420" role="img" aria-label="The collar of a soft blue jumper with a stiff white label, enlarged"><path fill="#7f9fb0" d="M0 130Q90 60 150 50q80 90 160 0 60 10 150 80v290H0z"/><path fill="#6a8b9d" d="M150 50q80 90 160 0l18 8q-96 118-196 0z"/><path fill="#5b7a8b" d="M150 50q80 40 160 0-80 90-160 0z"/><g transform="translate(182 100)"><path fill="#4f6b7a" d="M8 10h100v196H8z" opacity=".5"/><path fill="#fff" d="M0 0h96v190H0z"/><path stroke="#cfcac4" stroke-width="2" stroke-dasharray="6 5" d="M6 8h84"/><g font-family="Inter,sans-serif" font-size="12" fill="#25221e"><text x="12" y="38" font-weight="600">one size</text><text x="12" y="62">60% cotton</text><text x="12" y="80">40% you’ll</text><text x="12" y="98">get used to it</text><text x="12" y="132">do not remove</text><text x="12" y="150">do not mention</text><text x="12" y="168">do not remove</text></g></g></svg>
+</div></section>
+
+<style>
+#talk{background:var(--peach)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 6vw;padding:clamp(60px,14vh,130px) 0 0;align-items:end}
+.ex q{quotes:none;display:block;width:fit-content;max-width:100%;padding:16px 22px;border-radius:20px 20px 20px 5px;background:#fff;border:1px solid #ecdcd0;font-size:20px;line-height:1.4}
+.ex q+q{justify-self:end;margin:12px 0 0 auto;background:var(--red);border:0;color:#fff;border-radius:20px 20px 5px 20px}
+.ex .me{color:#8a3a2c}
+@media(max-width:640px){.ex{grid-template-columns:minmax(0,1fr)}.ex .me{padding-left:18px;order:2}}
+#talk .pip{width:120px;margin:90px auto 12px}
+</style>
+<section id="talk" class="band" data-t="9:05 am" data-b="55" data-n="#fff6f0,#25221e"><div class="in">
+<h2>Conversation, made easy.</h2><p class="lead">Okayly Scripts gives you the right words, right when you need them.</p>
+<div id="ex"></div>
+<div class="pip" data-s=".14"></div><p style="text-align:center;margin:auto">Great job! Pip is learning how you do it.</p>
+</div></section>
+
+<style>
+#noise .pin{background:#f3ece4;display:grid;place-items:center}
+#mail{width:min(560px,88vw);padding:28px 32px;font-size:19px;line-height:1.7}
+#mail b{display:block;font:600 21px Figtree,sans-serif;margin-bottom:8px}
+#nz span{position:absolute;white-space:nowrap;font-weight:600;color:#25221e;opacity:0;transform:translate(-50%,-50%) rotate(var(--r));line-height:1}
+#nzc{position:absolute;bottom:5vh;left:20px;right:20px;margin:auto;text-align:center;z-index:2;background:#f3ece4;width:fit-content;max-width:calc(100% - 40px);padding:4px 14px;color:#7a2a1e}
+</style>
+<section id="noise" class="scene" style="height:520vh" data-scene="noise" data-t="11:40 am" data-b="41" data-n="#f3ece4,#25221e"><div class="pin">
+<div class="card" id="mail"><b>Quick one!</b>Hi, could you read paragraph two before the call and let us know if you’re happy with it? No rush, just before the call. It’s in four minutes.</div>
+<div id="nz" aria-hidden="true"></div><p class="me" id="nzc">One email. I can do one email.</p></div></section>
+
+<style>
+#rev{background:#eadfd3}
+#rv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 20px;margin-top:60px}
+#rv figure{margin:0;padding:24px 26px;grid-column:span 6}#rv figure:nth-child(3n+1){grid-column:span 8}#rv figure:nth-child(3n+2){grid-column:3/-1}
+#rv blockquote{margin:0;font:italic 400 clamp(20px,2.6vw,27px)/1.5 Bitter,Georgia,serif}#rv figcaption{margin-top:12px;font-size:15px;color:var(--mute)}
+@media(max-width:640px){#rv figure,#rv figure:nth-child(n){grid-column:1/-1}}
+</style>
+<section id="rev" class="band" data-t="2:00 pm" data-b="29" data-n="#eadfd3,#25221e"><div class="in">
+<h2>People love who you are on Okayly.</h2><p class="lead" style="color:#5b5148">Things they’ve said about the version of you they’ve met.</p>
+<div id="rv"></div><p class="me note">They mean it kindly. That’s how it gets in.</p></div></section>
+
+<style>
+#hold .pin{background:#c9ada0;display:grid;place-items:center;text-align:center;transition:background .4s}
+#hold .pip{width:min(62vmin,560px)}
+#hold h2{position:absolute;top:13vh;left:20px;right:20px}#holdn{font:600 clamp(26px,5vw,44px) Figtree,sans-serif;font-variant-numeric:tabular-nums;display:block}
+#hold h2,#hold p{z-index:2}#hold p{position:absolute;bottom:7vh;left:20px;right:20px;margin:auto}
+</style>
+<section id="hold" class="scene" style="height:560vh" data-scene="hold" data-t="4:10 pm" data-b="14" data-n="#c9ada0,#25160f"><div class="pin">
+<h2>Now hold it.</h2><div class="pip" id="hf"></div><p><span id="holdn">0 h 00 m</span><span class="me" id="holdc">You’re doing so well.</span></p></div></section>
+
+<style>
+#cost{background:#8c675d;color:#fff3ea}
+#plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:52px}
+#plans div{background:#fdf4ec;color:#25160f;border-radius:10px;padding:28px 30px 34px;display:flex;flex-direction:column;gap:10px}
+#plans strong{font:600 32px/1.15 Figtree,sans-serif;color:#a82a1b}#plans p{font-size:16px}
+</style>
+<section id="cost" class="band" data-t="5:58 pm" data-b="6" data-n="#8c675d,#fff3ea"><div class="in">
+<h2>Simple pricing. You’ve already paid.</h2>
+<div id="plans"><div><h3>Fine</h3><strong>The evening</strong><p>Get through one workday looking normal. Includes one sentence of small talk in the lift.</p></div><div><h3>Really fine</h3><strong>The weekend</strong><p>Everything in Fine, plus a birthday drink. You were great, by the way. Everyone said so.</p></div><div><h3>No, honestly, I’m fine</h3><strong>Whatever’s left</strong><p>Unlimited use of the face. The face may be used when you are not present.</p></div></div>
+<p class="me" style="margin-top:44px;color:#ffe1d0">I got home and stood in the hall with my coat on for forty minutes. I thought I’d hung the smile up with the keys.</p></div></section>
+
+<style>
+#list{background:linear-gradient(#5b3f3a,#33211f 35%,#170d0d 80%,#0c0607);color:#f3e2d6}
+#ls{max-width:760px;margin:60px auto 0}#ls .row{border-color:#ffffff14;font-size:var(--f,17px);padding-block:var(--g,8px);padding-left:var(--x,0)}#ls .row small{color:#ff8d78}
+#ls .row.h{color:#ffb7a5}#ls .row[aria-pressed=true]{color:#a58f86}
+</style>
+<section id="list" class="band" data-t="9:30 pm" data-b="2" data-n="#33211f,#f3e2d6"><div class="in">
+<h2>Here’s what you missed.</h2><p class="lead" style="color:#e2c8ba">Don’t worry. We kept everything.</p><div id="ls"></div></div></section>
+
+<style>
+#night .pin{background:#000;color:#f0e4da}#night .pin>p,#day{z-index:2;text-align:center;left:20px;right:20px;margin:auto;position:absolute;text-shadow:0 0 18px #000,0 0 4px #000,0 1px 2px #000}
+#night .mk{position:absolute;height:1px;width:1px}
+#day{bottom:calc(7vh + 84px);font:600 clamp(30px,6vw,58px) Figtree,sans-serif}#dc,#ha{bottom:7vh;font-size:clamp(20px,2.6vw,26px)}
+#hq{top:max(13vh,76px);font:600 clamp(28px,5.4vw,56px)/1.12 Figtree,sans-serif;max-width:17em}
+#mt{bottom:9vh;font:600 clamp(32px,7vw,76px)/1.08 Figtree,sans-serif}
+#pc{position:absolute;z-index:2;bottom:12vh;width:min(390px,82vw);padding:18px 22px;border-radius:15px;background:#241719f2;border:1px solid #4b3031;font-size:18px;line-height:1.45;left:max(5vw,16px);visibility:hidden}#pc.r{left:auto;right:max(5vw,16px)}#pc b{display:block;font:600 15px Figtree,sans-serif;color:#ff9b88;margin-bottom:3px}
+#nf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+</style>
+<section id="night" class="scene" style="height:4400vh" data-scene="night"><i class="mk" style="top:0" data-t="Tuesday" data-b="1" data-n="#000000,#f0e4da"></i><i class="mk" style="top:36%" data-t="3:07 am" data-b="0" data-n="#000000,#f0e4da"></i><i class="mk" style="top:63%" data-t="3:07 am" data-b="0" data-n="#000000,#f0e4da"></i><i class="mk" style="top:82%" data-t="3:07 am" data-b="0" data-n="#000000,#f0e4da"></i><div class="pin">
+<div id="nf"></div><p id="day"></p><p class="me" id="dc"></p><p id="hq"></p><p class="me" id="ha"></p><p id="mt"></p><div id="pc"><b>Okayly · now</b><span id="pt"></span></div></div></section>
+
+<style>
+#off{background:linear-gradient(#000 0 45%,#17111f 80%,#241a2e);color:#efe3da;padding:120vh max(6vw,20px) 10vh;text-align:center}
+#off .me{font-size:clamp(23px,3.6vw,34px);margin:0 auto 62vh;max-width:24em;line-height:1.45}
+#end{background:#241a2e;color:#efe3da;padding:0}
+#end>svg{width:100%;height:min(74vh,680px)}
+#fin{max-width:460px;margin:0 auto;padding:50px 20px 90px}#fin .row{border-color:#ffffff1f;font-family:"Shantell Sans",cursive;font-size:20px;font-weight:400}
+footer{background:#1a1222;color:#c9bac4;padding:44px max(6vw,20px);font-size:15px}footer p{margin:0 auto 12px;max-width:70ch}footer a{color:#ffc3a8}
+#creep{position:fixed;z-index:30;right:0;bottom:12vh;width:min(46vmin,420px);transform:translateX(105%);transition:transform .25s;pointer-events:none}
+#creep.on{transform:translateX(42%);transition:transform 9s cubic-bezier(.3,0,.4,1)}
+#grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .68 0 0 0 0 .62 0 0 0 .9 -.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.calm #grain,.calm #creep{display:none}
+</style>
+<section id="off" data-t="Later" data-b="1" data-n="#000,#efe3da">
+<p class="me">ok.</p><p class="me">It’s off.</p><p class="me">The fridge is only a fridge again.</p><p class="me">I can’t do the face tonight. It turns out the room doesn’t need one.</p><p class="me">I was never the scary thing in this house. The scary thing was how long I could keep it up.</p></section>
+<section id="end" data-t="Night" data-b="3" data-n="#241a2e,#efe3da">
+<svg viewBox="60 0 1000 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A bedside table with a warm lamp, a glass of water, and the smiling mask lying face up, empty"><defs><radialGradient id="lg"><stop stop-color="#ffcf9a" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/></radialGradient></defs><path fill="#241a2e" d="M0 0h1100v620H0z"/><circle cx="430" cy="250" r="360" fill="url(#lg)"/><path fill="#6b4334" d="M250 480h520v34H250z"/><path fill="#8c5a43" d="M250 480h520v9H250z"/><path fill="#4b2e29" d="M284 514h452v106H284z"/><path fill="#5d3a32" d="M304 534h412v70H304z"/><circle cx="510" cy="569" r="8" fill="#d9a77e"/><path fill="#b8715a" d="M412 330h36v120h-36z"/><ellipse cx="430" cy="466" rx="62" ry="17" fill="#8f5142"/><path fill="#ffdcb0" d="M372 180h116l44 158H328z"/><path fill="#ffefd3" d="M372 180h40l-18 158h-66z" opacity=".6"/><path fill="#cfe0ea" opacity=".35" d="M560 392h58l-7 88h-44z"/><path fill="#cfe0ea" opacity=".6" d="M563 424h52l-4 56h-44z"/><g transform="translate(694 462)"><ellipse rx="62" ry="20" fill="#2d1a19" cy="14"/><ellipse rx="58" ry="24" fill="#e9dfd2"/><ellipse rx="58" ry="24" cy="-4" fill="#f4ebdf"/><ellipse cx="-20" cy="-10" rx="8" ry="4" fill="#3b2527"/><ellipse cx="20" cy="-10" rx="8" ry="4" fill="#3b2527"/><path d="M-26 2q26 12 52 0" fill="none" stroke="#3b2527" stroke-width="4" stroke-linecap="round"/></g></svg>
+<div id="fin"></div></section>
+</main>
+<footer><p>Okayly isn’t real. The face is what holding yourself together all day can feel like. It was never the person underneath.</p><p>If some of this is close to home and you’d like a person to talk to, <a href="https://findahelpline.com">findahelpline.com</a> lists free support lines by country. You can text many of them instead of calling.</p></footer>
+<div id="creep" aria-hidden="true"></div><div id="grain"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+/* The 3D half: one renderer, moved between the "hold it" scene and the night. Returns null where WebGL is missing. */
+function make3D(state){
+  if(!window.THREE)return null;
+  const T=THREE,cv=document.createElement('canvas');let R;
+  try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return null}
+  cv.className='gl';cv.setAttribute('aria-hidden','true');
+  const small=Math.min(innerWidth,innerHeight)<560;R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.4:1.6));
+  R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,V=(x,y,z)=>new T.Vector3(x,y,z);
+
+  /* ---- textures, all drawn here ---- */
+  function tex(w,h,draw,rx=1,ry=1,color=true){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);if(color)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
+  const speck=(g,w,h,n,a,dark='0,0,0',lite='255,255,255')=>{for(let i=0;i<n;i++){g.fillStyle=`rgba(${rnd()<.5?dark:lite},${rnd()*a})`;g.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2)}};
+  const stain=(g,w,h,n,c)=>{for(let i=0;i<n;i++){const x=rnd()*w,y=rnd()*h,r=20+rnd()*w*.22,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${c},${.1+rnd()*.25})`);q.addColorStop(.8,`rgba(${c},.12)`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}};
+  const paper=base=>(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let x=0;x<w;x+=64){g.fillStyle='rgba(0,0,0,.13)';g.fillRect(x,0,30,h);g.fillStyle='rgba(255,235,210,.13)';g.fillRect(x+31,0,2,h);
+      for(let y=(x/64%2)*32;y<h;y+=64){g.fillStyle='rgba(255,225,200,.2)';for(let k=0;k<5;k++){g.beginPath();g.ellipse(x+47+Math.cos(k*1.257)*6,y+16+Math.sin(k*1.257)*6,4,3,k*1.257,0,7);g.fill()}}}
+    stain(g,w,h,9,'22,10,6');speck(g,w,h,5000,.13)};
+  const wood=base=>(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<8;i++){const x=i*w/8;g.fillStyle=`rgba(0,0,0,${rnd()*.3})`;g.fillRect(x,0,w/8,h);for(let k=0;k<26;k++){g.fillStyle=`rgba(0,0,0,${rnd()*.2})`;g.fillRect(x+rnd()*w/8,0,1,h)}g.fillStyle='rgba(0,0,0,.75)';g.fillRect(x,0,2,h);g.fillRect(x,rnd()*h,w/8,2)}speck(g,w,h,2500,.1)};
+  const carpet=(g,w,h)=>{g.fillStyle='#4a1513';g.fillRect(0,0,w,h);g.strokeStyle='#742a20';g.lineWidth=5;for(let y=-64;y<h+64;y+=64)for(let x=-64;x<w+64;x+=64){g.beginPath();g.moveTo(x+32,y+4);g.lineTo(x+60,y+32);g.lineTo(x+32,y+60);g.lineTo(x+4,y+32);g.closePath();g.stroke()}stain(g,w,h,8,'0,0,0');speck(g,w,h,15000,.28)};
+  const cloth=(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let i=0;i<w;i+=3){g.fillStyle=`rgba(${i%2?0:255},${i%2?0:255},${i%2?0:255},.12)`;g.fillRect(i,0,1,h);g.fillRect(0,i,w,1)}speck(g,w,h,12000,.3)};
+  /* the skin is glazed china: cracks go into colour and relief alike */
+  const cracks=[];for(let i=0;i<34;i++){let x=rnd()*1024,y=40+rnd()*432,a=rnd()*6.3;const p=[[x,y]];for(let k=0;k<5+rnd()*16;k++){a+=(rnd()-.5)*1.5;x+=Math.cos(a)*15;y+=Math.sin(a)*15;p.push([x,y])}cracks.push(p)}
+  const crk=(g,c,lw)=>{g.strokeStyle=c;g.lineJoin='round';cracks.forEach((p,i)=>{g.lineWidth=lw*(i%4?.6:1.5);g.beginPath();p.forEach((q,j)=>j?g.lineTo(...q):g.moveTo(...q));g.stroke()})};
+  const skinMap=tex(1024,512,(g,w,h)=>{g.fillStyle='#f2ebe2';g.fillRect(0,0,w,h);stain(g,w,h,30,'96,58,40');speck(g,w,h,9000,.08);crk(g,'rgba(120,70,50,.3)',7);crk(g,'#1d0f0d',1.8)});
+  const skinBump=tex(1024,512,(g,w,h)=>{g.fillStyle='#bbb';g.fillRect(0,0,w,h);speck(g,w,h,9000,.12);crk(g,'#000',3)},1,1,false);
+  const clothB=tex(256,256,cloth,7,7,false);
+
+  /* ---- the face: a deformed sphere, eye and mouth holes cut in the shader, real teeth ---- */
+  const mp=s=>{const D=lp(.2,.14,s);return{w:lp(.3,.8,s),C:lp(.05,.36,s),Y:-lp(.13,.2,s),D,B:D+lp(.03,.86,cl((s-.1)/.9)),ex:lp(.29,.36,s),ey:lp(.15,.3,s),er:lp(.065,.165,s),eh:lp(.09,.235,s)}};
+  const my=(m,u,d)=>m.Y+m.C-(1-u*u)*.5*(d+m.C);
+  function deform(p,s,o,m,out){const x=p.x,y=p.y,f=cl(p.z*4),a=Math.abs(x);let k=0;
+    k-=.17*s*f*Math.exp(-((a-m.ex)**2/.022+(y-m.ey)**2/.05));k+=.06*s*f*Math.exp(-((a-m.ex*.9)**2/.05+(y-m.ey-.34)**2/.008));
+    k+=.09*s*f*Math.exp(-((a-m.w*.92)**2/.02+(y-m.Y-m.C-.04)**2/.03));k-=.05*s*f*Math.exp(-((a-.62)**2/.02+(y+.42)**2/.05));k+=.012*s*Math.sin(x*9+y*5)*Math.cos(y*11);
+    const u=cl(x/m.w,-1,1),mid=(my(m,u,m.D)+my(m,u,m.B))/2,j=ss(0,.2,mid-y)*(p.z>-.2?1:cl(1+(p.z+.2)*1.6))*Math.max(.12,1-u*u*.86),ch=1-.2*s*ss(-.2,-1,y);
+    return out.set(x*(1+k)*lp(1,.84,s)*ch,y*(1+k)*lp(1,1.13,s)-j*o*.95,p.z*(1+k)*lp(1,.9,s)-j*o*.12)}
+  const tooth=new T.SphereGeometry(1,10,8);{const a=tooth.attributes.position;for(let i=0;i<a.count;i++){const f=(v,p)=>Math.sign(v)*Math.abs(v)**p;a.setXYZ(i,f(a.getX(i),.55)*(1-.12*a.getY(i)),f(a.getY(i),.62),f(a.getZ(i),.75))}tooth.computeVertexNormals()}
+  const toothM=new T.MeshStandardMaterial({color:0xffffff,roughness:.22}),lipM=new T.MeshStandardMaterial({color:0x4a0f0f,roughness:.25}),voidM=new T.MeshBasicMaterial({color:0x000000,side:T.BackSide,fog:false}),pupM=new T.MeshBasicMaterial({color:0xffffff,fog:false});
+  const NT=48,q1=new T.Quaternion(),mat=new T.Matrix4(),col=new T.Color(),tmp=V(),tp=V();
+  function makeHead(seg){
+    const g=new T.Group(),geo=new T.SphereGeometry(1,seg,Math.round(seg*.75)),base=geo.attributes.position.clone();geo.setAttribute('aP',base);
+    const U={uM:{value:new T.Vector4()},uE:{value:new T.Vector4()},uB:{value:0},uS:{value:0}};
+    const skin=new T.MeshStandardMaterial({map:skinMap,bumpMap:skinBump,bumpScale:2,roughness:.38});
+    skin.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader='attribute vec3 aP;varying vec3 vA;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvA=aP;');
+      sh.fragmentShader='varying vec3 vA;uniform vec4 uM,uE;uniform float uB,uS;\n'+sh.fragmentShader.replace('#include <map_fragment>',`
+      vec3 mapC=texture2D(map,vMapUv).rgb;diffuseColor.rgb*=mix(vec3(1.),mapC,smoothstep(.1,.75,uS));
+      if(vA.z>0.){float u=vA.x/uM.x;float h=(1.-u*u)*.5;float yt=uM.z+uM.y-h*(uM.w+uM.y),yb=uM.z+uM.y-h*(uB+uM.y);
+        if(abs(u)<1.&&vA.y<yt&&vA.y>yb)discard;
+        vec2 e=(vec2(abs(vA.x),vA.y)-uE.xy)/uE.zw;float d=length(e);if(d<1.)discard;
+        diffuseColor.rgb*=mix(1.,smoothstep(.9,2.1,d),.35+.6*uS);
+        float md=min(abs(vA.y-yt),abs(vA.y-yb))+max(0.,abs(u)-1.)*2.;diffuseColor.rgb*=mix(1.,smoothstep(-.02,.13,md),uS*.75);
+        float b=length(vec2(abs(vA.x)-.52,vA.y+.1))/.15;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.16,.08),(1.-smoothstep(.75,1.,b))*.45*(1.-smoothstep(.1,.45,uS)));}`)};
+    const face=new T.Mesh(geo,skin),inn=new T.Mesh(geo,voidM),teeth=new T.InstancedMesh(tooth,toothM,NT),lip=new T.Mesh(new T.BufferGeometry(),lipM),pu=[-1,1].map(()=>new T.Mesh(new T.SphereGeometry(1,10,8),pupM));
+    inn.scale.setScalar(.985);teeth.frustumCulled=false;face.castShadow=true;g.add(face,inn,teeth,lip,...pu);
+    const jit=Array.from({length:NT},()=>[rnd(),rnd(),rnd()]);let ls=-1,lo=-1;const c0=new T.Color('#ff9f5e'),c1=new T.Color('#e6d8c8');
+    const P=(x,y)=>tp.set(x,y,Math.sqrt(Math.max(.02,1-x*x-y*y)));
+    function set(s,o=0){if(Math.abs(s-ls)<.006&&Math.abs(o-lo)<.008)return;ls=s;lo=o;const m=mp(s),pos=geo.attributes.position,b=V();
+      for(let i=0;i<pos.count;i++){b.fromBufferAttribute(base,i);deform(b,s,o,m,tmp);pos.setXYZ(i,tmp.x,tmp.y,tmp.z)}pos.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();
+      U.uM.value.set(m.w,m.C,m.Y,m.D);U.uB.value=m.B;U.uE.value.set(m.ex,m.ey,m.er,m.eh);U.uS.value=s;skin.color.copy(c0).lerp(c1,ss(.08,.6,s));skin.bumpScale=2.5*s;
+      const n=NT/2,on=s>.16;for(let r=0;r<2;r++)for(let i=0;i<n;i++){const id=r*n+i,j=jit[id],u=((i+.5)/n*2-1)*.97,yt=my(m,u,m.D),yb=my(m,u,m.B),L=(yt-yb)*(.43+j[0]*.09*s),y=r?yb+L*.46:yt-L*.46;
+        deform(P(u*m.w,y),s,o,m,tmp);tmp.multiplyScalar(.965);q1.setFromUnitVectors(tmp.clone().set(0,0,1),tp.clone().normalize());
+        const e=on?1:0;mat.compose(tmp,q1,V(m.w/n*(.92+j[1]*.14)*(1+.5*u*u)*e+1e-5,L*.56*e+1e-5,.055*e+1e-5));if(r)mat.multiply(new T.Matrix4().makeRotationZ(Math.PI));teeth.setMatrixAt(id,mat);teeth.setColorAt(id,col.set('#fff8ec').lerp(new T.Color('#b8965a'),s*(.35+j[2]*.5)))}
+      teeth.instanceMatrix.needsUpdate=true;teeth.instanceColor.needsUpdate=true;
+      const pts=[];for(let i=0;i<=20;i++){const u=i/10-1;pts.push(deform(P(u*m.w,my(m,u,m.D)),s,o,m,V()))}for(let i=19;i>0;i--){const u=i/10-1;pts.push(deform(P(u*m.w,my(m,u,m.B)),s,o,m,V()))}
+      lip.geometry.dispose();lip.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),seg>70?110:60,lp(.02,.017,s),6,true);
+      pu.forEach((e,i)=>{const sd=i?1:-1;deform(P(sd*m.ex,m.ey),s,o,m,e.position);e.position.multiplyScalar(lp(1,.78,ss(.1,.5,s)));e.position.x+=lp(.02,0,s);e.position.y+=lp(.03,0,s);e.scale.setScalar(lp(.02,.021,s))})}
+    return{g,set}}
+
+  /* ---- first use: Pip in the flesh, over the "Now hold it" page ---- */
+  const H=new T.Scene(),hCam=new T.PerspectiveCamera(30,1,.1,30),hHead=makeHead(96);H.add(hHead.g);hCam.position.z=7.6;
+  const hAmb=new T.HemisphereLight(0xfff0e0,0xb07060,2.4),hKey=new T.DirectionalLight(0xfff1df,2.2);hKey.position.set(-2,3,4);H.add(hAmb,hKey);
+
+  /* ---- the night ---- */
+  const N=new T.Scene(),cam=new T.PerspectiveCamera(55,1,.03,60);N.fog=new T.FogExp2(0x000000,.085);N.add(cam);cam.rotation.order='YXZ';
+  const std=(o)=>new T.MeshStandardMaterial(Object.assign({roughness:.9},o)),mesh=(g,m,x=0,y=0,z=0,p=N,sh=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o},box=(w,h,d,m,x,y,z,p)=>mesh(new T.BoxGeometry(w,h,d),m,x,y,z,p);
+  const HX=.9,DW=-3.2,wall=std({map:tex(512,512,paper('#8b8296'),2,1.2)}),trim=std({color:0x544a50,roughness:.6}),floorM=std({map:tex(512,512,wood('#5a4338'),2,2),roughness:.55}),ceil=std({color:0x77707a});
+  mesh(new T.PlaneGeometry(5.4,5.6),floorM,0,0,-.4).rotation.x=-Math.PI/2;mesh(new T.PlaneGeometry(5.4,5.6),ceil,0,2.6,-.4).rotation.x=Math.PI/2;
+  box(3.15,2.6,.12,wall,-1.125,1.3,DW);box(1.25,2.6,.12,wall,1.975,1.3,DW);box(.9,.5,.12,wall,HX,2.35,DW);
+  box(.12,2.6,5.6,wall,2.64,1.3,-.4);box(5.4,2.6,.12,wall,0,1.3,2.4);
+  box(.12,.9,5.6,wall,-2.64,.45,-.4);box(.12,.4,5.6,wall,-2.64,2.4,-.4);box(.12,1.3,1,wall,-2.64,1.55,-2.7);box(.12,1.3,3.4,wall,-2.64,1.55,.7);
+  for(const z of[-2.2,-1.6,-1])box(.07,1.3,.05,trim,-2.62,1.55,z);box(.07,.05,1.2,trim,-2.62,1.55,-1.6);box(.16,.05,1.35,trim,-2.58,.9,-1.6);
+  const paneM=new T.MeshBasicMaterial({color:0x000000,fog:false});const pane=new T.Mesh(new T.PlaneGeometry(1.2,1.3),paneM);pane.position.set(-2.72,1.55,-1.6);pane.rotation.y=Math.PI/2;N.add(pane);
+  for(const x of[HX-.49,HX+.49])box(.08,2.14,.17,trim,x,1.07,DW);box(1.06,.08,.17,trim,HX,2.14,DW);box(5.3,.12,.03,trim,0,.06,2.33);
+  const doorM=std({map:tex(256,512,(g,w,h)=>{g.fillStyle='#7c7078';g.fillRect(0,0,w,h);g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=6;for(const[y,k]of[[36,190],[256,210]])for(const x of[30,140])g.strokeRect(x,y,86,k);stain(g,w,h,6,'10,4,4');speck(g,w,h,2500,.15)}),roughness:.6}),brass=std({color:0xb08a55,metalness:.8,roughness:.35});
+  const doorP=new T.Group();doorP.position.set(HX+.45,0,DW);N.add(doorP);box(.9,2.1,.045,doorM,-.45,1.05,0,doorP);mesh(new T.SphereGeometry(.035,14,10),brass,-.83,1.02,.05,doorP);
+  /* bed, with you in it */
+  const dg=new T.PlaneGeometry(2.1,2.7,70,90);{const a=dg.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),l=(y+1.35)/2.7,edge=ss(.78,1.05,Math.abs(x))+ss(1.12,1.35,y);
+    let h=.13*Math.exp(-((x+.17)**2)/.012)+.13*Math.exp(-((x-.19)**2)/.014)+.1*Math.exp(-(x*x)/.12);h*=lp(1.25,.8,l)*(1-ss(1,1.12,y));h+=.085*(Math.exp(-((x+.2)**2+(y-.93)**2)/.024)+Math.exp(-((x-.2)**2+(y-.9)**2)/.024));
+    h+=.018*Math.sin(x*13+y*7+Math.sin(y*5)*2)+.014*Math.sin(x*5-y*17);a.setZ(i,h-edge*.5)}dg.computeVertexNormals()}
+  const duv=std({color:0x8b7f96,bumpMap:clothB,bumpScale:.8,side:T.DoubleSide}),dv=mesh(dg,duv,-.3,.62,.45);dv.rotation.x=-Math.PI/2;box(1.7,.5,2.3,std({color:0x3b323c}),-.3,.3,.45);
+  for(const x of[-1.12,.52])box(.07,.95,.07,trim,x,.47,-.78);box(1.65,.09,.05,trim,-.3,.88,-.78);
+  /* the coat, and what ends up in it */
+  const coatM=std({color:0x2c333c,bumpMap:clothB,bumpScale:1.6,side:T.DoubleSide}),skinH=std({color:0xb9a596,roughness:.5});
+  function coat(){const c=new T.Group(),g=new T.LatheGeometry([[.36,.34],[.34,.6],[.27,1],[.215,1.32],[.24,1.62],[.265,1.86],[.2,1.99],[.09,2.05],[.11,2.12]].map(p=>new T.Vector2(...p)),56),a=g.attributes.position;
+    for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),an=Math.atan2(z,x),k=1+.1*ss(1.5,.4,y)*Math.sin(an*9+y*3)+.03*Math.sin(an*5-y*9);a.setXYZ(i,x*k*1.05,y,z*k*.66)}g.computeVertexNormals();mesh(g,coatM,0,0,0,c);
+    for(let i=0;i<4;i++)mesh(new T.SphereGeometry(.018,10,8),brass,.03,.95+i*.24,.165+(i===0?.03:0),c);
+    for(const s of[-1,1]){const cv=new T.CatmullRomCurve3([V(s*.2,1.93,0),V(s*.31,1.75,.01),V(s*.34,1.35,.03),V(s*.33,.98,.1)]);mesh(new T.TubeGeometry(cv,24,.068,12),coatM,0,0,0,c)}return c}
+  const hung=coat();hung.scale.set(.86,.8,.62);hung.position.set(2.03,.13,DW+.17);N.add(hung);mesh(new T.SphereGeometry(.03,10,8),brass,2.03,1.86,DW+.09);
+  const F=new T.Group(),fh=makeHead(96);F.add(coat());for(const s of[-1,1]){mesh(new T.CylinderGeometry(.05,.04,.5,10),std({color:0x0c0b0d}),s*.12,.22,0,F);
+    const hand=new T.Group();hand.position.set(s*.33,.96,.11);mesh(new T.SphereGeometry(.05,12,10),skinH,0,-.03,0,hand).scale.set(.75,1.3,.5);
+    for(let f=0;f<5;f++){const x=(f-2)*.019,L=f===0||f===4?.24:.34;mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(x,-.06,0),V(x*1.7,-.06-L*.4,.03),V(x*2,-.06-L*.75,.02),V(x*1.8,-.06-L,-.03)]),14,.0095,7),skinH,0,0,0,hand)}F.add(hand)}
+  const neck=mesh(new T.CylinderGeometry(.045,.06,.24,12),skinH,0,2.1,.03,F);neck.rotation.x=.35;fh.g.scale.setScalar(.235);fh.g.position.set(0,2.29,.1);F.add(fh.g);N.add(F);
+  /* the hallway */
+  const LEN=44,hz=DW-LEN/2,hw=std({map:tex(512,512,paper('#80544c'),16,1.1)});for(const s of[-1,1]){const w=mesh(new T.PlaneGeometry(LEN,2.6),hw,HX+s*.86,1.3,hz,N,false);w.rotation.y=-s*Math.PI/2;box(.03,.14,LEN,trim,HX+s*.845,.07,hz);box(.03,.05,LEN,trim,HX+s*.845,.92,hz)}
+  mesh(new T.PlaneGeometry(1.72,LEN),std({map:tex(256,256,carpet,1.6,40)}),HX,.002,hz,N,false).rotation.x=-Math.PI/2;mesh(new T.PlaneGeometry(1.72,LEN),ceil,HX,2.6,hz,N,false).rotation.x=Math.PI/2;
+  const blackM=new T.MeshBasicMaterial({color:0}),lampG=new T.CylinderGeometry(.16,.2,.09,24),lamps=[];
+  const peek=[];for(let i=0;i<5;i++)for(const s of[-1,1]){const z=-6.2-i*2.9-(s>0?1.2:0),x=HX+s*.86;for(const d of[-.5,.5])box(.07,2.12,.08,trim,x,1.06,z+d);box(.07,.08,1.08,trim,x,2.12,z);
+    if((i*2+(s>0))%3===1){const b=new T.Mesh(new T.PlaneGeometry(.92,2.08),blackM);b.position.set(x-s*.012,1.04,z);b.rotation.y=-s*Math.PI/2;N.add(b);const d=box(.04,2.08,.9,doorM,x+s*.3,1.04,z+.62);d.rotation.y=s*.9;const h=makeHead(48);h.set(.66+i*.06);h.g.scale.setScalar(.19);h.g.position.set(x+s*.035,1.15+(i%3)*.33,z-.26);N.add(h.g);peek.push({h,s,x:x+s*.035})}
+    else{const d=box(.03,2.08,.92,doorM,x,1.04,z);mesh(new T.SphereGeometry(.03,12,8),brass,x-s*.05,1.02,z+.36)}}
+  for(let i=0;i<6;i++){const m=new T.MeshBasicMaterial({color:0xffdca8}),o=new T.Mesh(lampG,m);o.position.set(HX,2.55,-6.5-i*5);N.add(o);lamps.push(o)}
+  const masks=[];for(let i=0;i<20;i++){const s=i%2?1:-1,h=makeHead(48),z=-20.3-i*.78,y=[1.5,1.62,1.95,1.15,1.25,2.02,1.7,1.4][i%8];h.set(lp(.4,1,i/19));h.g.scale.setScalar(.17+rnd()*.06);h.g.position.set(HX+s*.8,y,z);N.add(h.g);const q=new T.Quaternion().setFromEuler(new T.Euler(0,-s*Math.PI/2,(rnd()-.5)*.3));h.g.quaternion.copy(q);masks.push({h,q,s})}
+  /* inside */
+  const TZ=-200,gut=new T.Group();gut.position.set(0,0,TZ);N.add(gut);{const g=new T.CylinderGeometry(1,1,26,48,150,true),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),an=Math.atan2(z,x),k=1+.09*Math.sin(y*5.2)+.05*Math.sin(an*5+y*2)+.03*Math.sin(an*11-y*7);a.setXYZ(i,x*k,y,z*k)}g.computeVertexNormals();
+    const m=mesh(g,std({color:0x6e1a18,roughness:.24,side:T.BackSide,bumpMap:clothB,bumpScale:1}),0,0,-12,gut,false);m.rotation.x=Math.PI/2}
+  const rn=16,rk=22,gt=new T.InstancedMesh(tooth,toothM,rn*rk);gt.frustumCulled=false;gut.add(gt);
+  function ring(time){for(let r=0;r<rn;r++)for(let i=0;i<rk;i++){const a=i/rk*Math.PI*2+r*.23,b=.95-.1*Math.sin(time*.7+r*.9),x=Math.cos(a),y=Math.sin(a),j=((i*37+r*13)%10)/10;mat.makeRotationZ(a+Math.PI/2);mat.scale(V(.1,.2+j*.13,.08));mat.setPosition(x*b,y*b,-1.6-r*1.35);gt.setMatrixAt(r*rk+i,mat)}gt.instanceMatrix.needsUpdate=true}
+  ring(0);for(let i=0;i<rn*rk;i++)gt.setColorAt(i,col.set('#efe0bd').lerp(new T.Color('#8a6a3c'),rnd()*.7));
+  /* light and dust */
+  const hemi=new T.HemisphereLight(0xaab4c4,0x4a3a3c,.3),sun=new T.SpotLight(0xdfe9ff,0,16,.42,.35,1.1);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0008;sun.shadow.normalBias=.02;N.add(hemi,sun,sun.target);
+  const torch=new T.SpotLight(0xffe9cf,0,17,.52,.75,1.5);torch.castShadow=true;torch.shadow.mapSize.set(1024,1024);torch.shadow.bias=-.001;torch.shadow.normalBias=.02;torch.shadow.camera.near=.1;torch.position.set(.18,-.22,.05);cam.add(torch,torch.target);torch.target.position.set(0,-.05,-4);
+  const pl=[0,1].map(()=>{const l=new T.PointLight(0xffc98a,0,9,1.7);N.add(l);return l}),rim=new T.PointLight(0xff5a3c,0,5,1.8);N.add(rim);
+  const dn=260,dp=new Float32Array(dn*3);for(let i=0;i<dn;i++){dp[i*3]=(rnd()-.5)*3;dp[i*3+1]=(rnd()-.5)*2.4;dp[i*3+2]=-1.2-rnd()*5}const dgeo=new T.BufferGeometry();dgeo.setAttribute('position',new T.BufferAttribute(dp,3));const dustM=new T.PointsMaterial({color:0xcdbfae,size:.007,transparent:true,opacity:.4,depthWrite:false}),dust=new T.Points(dgeo,dustM);cam.add(dust);
+
+  /* ---- lens: breathing distortion, colour fringe, vignette ---- */
+  const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:small?2:4}),pu={t:{value:rt.texture},a:{value:0},b:{value:0},v:{value:1},k:{value:0}},ps=new T.Scene(),pc=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  ps.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:pu,depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 u;uniform sampler2D t;uniform float a,b,v,k;
+    void main(){vec2 c=u-.5;float r=dot(c,c);vec2 q=.5+c*(1.+b*(r-.5));vec2 d=c*r*a;vec3 o=vec3(texture2D(t,q+d).r,texture2D(t,q).g,texture2D(t,q-d).b);o*=mix(1.,smoothstep(.62,.06,r),v)*(1.-k);gl_FragColor=vec4(o,1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    }`})));
+
+  /* camera keys: t, x, y, z, yaw, pitch, lens */
+  const PI=Math.PI,K=[[0,-.3,1.06,1.5,-.2,.0,54],[.34,-.3,1.06,1.5,-.2,.0,54],[.365,-.25,1.4,1,-.24,0,56],[.39,.72,1.6,-1.7,-.08,-.03,58],[.42,HX,1.6,-3.9,0,-.02,58],[.555,HX,1.6,-17.4,0,0,78],[.565,HX,1.6,-17.8,0,0,78],[.592,HX,1.6,-18,PI,.05,62],[.612,HX,1.6,-18,PI,.08,58],[.636,HX,1.6,-18.2,2*PI,0,60],[.815,HX,1.6,-35.4,2*PI,.02,80],[.86,HX,1.6,-35.8,2*PI,.02,52],[1,HX,1.6,-35.8,2*PI,.02,52]];
+  const key=t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],lin=(a[0]===.42||a[0]===.636),u=lin?cl((t-a[0])/(b[0]-a[0])):ss(a[0],b[0],t);return a.map((v,j)=>lp(v,b[j],u))};
+  let host=null,mode='',W=0,HH=0,ht=0,nt=0,mx=0,mY=0,lx=0,ly=0,idle=0,last=0,lastStep=0,raf=0,seen=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;mY=e.clientY/innerHeight*2-1},{passive:true});
+  addEventListener('scroll',()=>{idle=performance.now()},{passive:true});
+  function fit(c,fov){const as=W/HH;c.aspect=as;c.fov=as<1?Math.min(88,2*Math.atan(Math.tan(fov*PI/360)*Math.min(1.75,.98/as))*180/PI):fov;c.updateProjectionMatrix()}
+  function drawHold(now){const t=ht,calm=state.calm(),s=.1+(calm?.42:.86)*Math.pow(t,1.15);hHead.set(s,calm?0:.1*ss(.85,1,t));fit(hCam,30);const f=ss(.05,.3,t),st=calm?1:1-ss(.72,.8,t);
+    hHead.g.rotation.set(ly*.35*f*st,lx*.6*f*st,calm?0:.3*ss(.8,.95,t));hHead.g.position.z=calm?0:.7*ss(.8,1,t);hAmb.intensity=lp(2.5,.7,ss(.2,1,t));hKey.intensity=lp(2,2.8,t);hKey.position.set(lp(-2,-3.4,t),lp(3,-2.2,ss(.6,1,t)),4);
+    R.setRenderTarget(null);R.setClearColor(0,0);R.render(H,hCam)}
+  function drawNight(now){const t=nt,calm=state.calm(),time=calm?0:now/1000,k=key(t),room=t<.42,D=14,di=Math.min(D-1,Math.floor(t/.34*D)),l=cl(t/.34*D-di),bed=t<.34;
+    cam.position.set(k[1],k[2]+Math.sin(time*1.3)*.008,k[3]);let yaw=k[4],pitch=k[5],fov=k[6];if(calm&&yaw>0&&yaw<6.28)yaw=0;const walk=t>.375&&t<.815;if(walk&&!calm){const st=k[3]*3.9;cam.position.y+=Math.sin(st*2)*.018;cam.position.x+=Math.sin(st)*.014}
+    /* day turns over in the dark; things only ever move in the dark */
+    const sn=bed?Math.pow(Math.sin(l*PI),.6):0;let o=0,s=.8,fz=0,fx=HX,lean=0,face=0,vis=false,tilt=.12,down=0;
+    sun.position.set(-6.4,2.35,lp(1.1,-3.3,l));sun.target.position.set(1.12,.75,lp(-4.3,.1,l));sun.intensity=sn*190;paneM.color.setRGB(.55*sn,.66*sn,.82*sn);hemi.intensity=bed?.12+sn*2.6:room?.5:.1;
+    const open=cl((di-5+.3)/3.4);doorP.rotation.y=bed?(di<5?0:-open*1.75):-1.9;hung.visible=di<8;
+    if(bed&&di>=8){vis=true;const p=[[HX,-5.1,0],[HX+.02,-3.75,0],[.95,-2.5,.02],[.42,-1.6,.03],[-.1,-1.25,.16],[-.24,-1.12,calm?.16:.56]][di-8];fx=p[0];fz=p[1];lean=p[2];s=lp(.62,.95,(di-8)/5);tilt=[0,.1,.3,-.2,.42,.1][di-8];pitch=[0,.03,.13,.22,.3,.3][di-8];if(calm&&di>10){fx=HX;fz=-2.5;pitch=.1}if(di===13&&!calm){pitch=lp(.3,.36,ss(.1,.6,l));o=.16*ss(.3,1,l)}}
+    let far=1;if(!calm){
+      if(t>=.4&&t<.488){vis=true;fz=-31.6;s=.85;far=1-ss(.462,.486,t)}
+      if(t>=.488&&t<.51)far=ss(.494,.51,t);
+      if(t>=.57&&t<.6245){vis=true;fz=lp(-13.6,-16.15,ss(.592,.62,t));face=PI;s=.92;lean=.06;tilt=lp(0,.45,ss(.592,.612,t))}
+      const quiet=(now-idle)/1000;if(((t>.505&&t<.552)||(t>.645&&t<.79))&&quiet>3.5){vis=true;fz=cam.position.z-lp(8.5,2.1,ss(3.5,17,quiet));s=.95;tilt=.35}
+      if(t>=.79){vis=true;s=1;fz=lp(-41.5,-37.5,ss(.79,.835,t));if(t>.835)fz=lp(-37.5,-37.12,ss(.835,.872,t));down=ss(.825,.868,t);tilt=.2*(1-ss(.84,.88,t));o=lp(0,1,ss(.868,.915,t))}
+    }else if(t>=.8){vis=true;fz=-41;s=.7}
+    const inside=!calm&&t>.93;if(inside)down=0;F.visible=vis&&!inside;if(vis){F.position.set(fx,-.68*down,fz);fh.g.position.z=.1+.52*down;neck.visible=down<.3;F.rotation.set(face?-lean:lean,face,0,'YXZ');if(face)F.rotation.x=lean;fh.set(s,o);F.updateMatrixWorld();fh.g.lookAt(cam.position.x,cam.position.y,cam.position.z);fh.g.rotateZ(tilt+Math.sin(time*.9)*.015)}
+    /* into the mouth */
+    let blk=0;if(!calm&&t>.872&&!inside){const u=ss(.885,.93,t),m=mp(1),mw=V();deform(V(0,-.3,.95),1,0,m,mw);mw.y-=o*.42;fh.g.localToWorld(mw);const hd=V();fh.g.getWorldPosition(hd);const dir=mw.clone().sub(cam.position);cam.position.addScaledVector(dir,u*.98);cam.lookAt(mw.clone().addScaledVector(dir,2));yaw=lp(yaw-2*PI,cam.rotation.y,ss(.872,.89,t));pitch=lp(pitch,cam.rotation.x,ss(.872,.89,t));fov=lp(56,84,u);blk=ss(.918,.93,t)}
+    if(inside){const u=(t-.93)/.07;cam.position.set(Math.sin(time*.6)*.05,Math.cos(time*.5)*.05,TZ+.2-ss(0,1,u)*19);yaw=0;pitch=0;fov=82;blk=Math.max(1-ss(0,.12,u),ss(.62,.93,u));ring(time)}
+    if(calm&&t>.86)blk=ss(.86,.93,t);
+    cam.rotation.set(pitch-ly*.03,yaw-lx*.05*(walk||bed?1:.4),bed?.045:0);fit(cam,fov);
+    /* lamps: a slow fade ahead of you and behind you, never a flicker */
+    const cz=cam.position.z,dark=ss(.63,.7,t);lamps.forEach((L,i)=>{const d=cz-L.position.z;L.v=(room?(i===0?.0:.25):i===5?far*(1-dark):cl(1-ss(2,10,d))*(1-ss(.5,.56,t))*(d>-3?1:.0));L.material.color.setRGB(L.v*1.6,L.v*1.25,L.v*.8)});
+    const near=lamps.slice(0,5).sort((a,b)=>Math.abs(a.position.z-cz+1.5)-Math.abs(b.position.z-cz+1.5))[0];pl[0].position.set(HX,2.3,near.position.z);pl[0].intensity=near.v*5;pl[1].position.set(HX,2.35,-31.0);pl[1].intensity=lamps[5].v*9;
+    torch.intensity=bed?0:ss(.342,.375,t)*lp(20,17,dark)*lp(1,inside?.55:.2,down)*(inside?1:lp(1,.4,ss(.89,.925,t)))*(inside?1.5:1);torch.position.set(lp(.18,.03,down),lp(-.22,.06,down),.05);torch.angle=lp(.52,1.05,down);rim.intensity=0;if(vis&&!bed&&t>.79){rim.color.set(0xff5a3c);rim.position.set(HX,1.2,fz-.7);rim.intensity=2.2}if(bed&&di>=10){rim.color.set(0xb9c4d6);rim.position.set(-.9,1.5,1.2);rim.intensity=sn*(calm?.4:1.5)}if(bed&&di>=8&&di<10){pl[0].position.set(HX,2.3,-4.6);pl[0].intensity=.5}
+    if(bed&&di>=5&&di<8){pl[0].intensity=0}
+    masks.forEach((m,i)=>{const d=m.h.g.position.z-cz;m.h.g.visible=t>.61&&!inside;if(!m.h.g.visible)return;if(calm)return m.h.g.quaternion.copy(m.q);const w=ss(-4.6,-1.4,d)*(i%5===4?0:1);m.h.g.lookAt(cam.position);m.h.g.quaternion.slerp(m.q,1-w);m.h.g.position.x=HX+m.s*(.8-.13*w)});
+    peek.forEach(p=>{p.h.g.lookAt(cam.position);const d=p.h.g.position.z-cz;p.h.g.position.x=p.x-p.s*.1*ss(-6,-2,d);p.h.g.visible=!calm&&t>.4&&d<-.75});
+    dustM.opacity=calm?0:.35;dust.rotation.z=time*.01;dust.position.y=Math.sin(time*.2)*.1;
+    const ten=calm?0:bed?di/14*.4:lp(.4,1,ss(.42,.86,t));pu.a.value=.045*ten;pu.b.value=calm?0:.05*ten*Math.sin(time*.8);pu.v.value=lp(.55,.95,ten);pu.k.value=blk;
+    R.setRenderTarget(rt);R.setClearColor(0,1);R.clear();R.render(N,cam);R.setRenderTarget(null);R.render(ps,pc);
+    /* footsteps follow the distance walked; one extra, after you stop */
+    if(walk&&t>.4){const st=Math.floor(k[3]/.85);if(st!==lastStep){lastStep=st;state.step(1);seen=0}else if(!calm&&!seen&&now-idle>1500&&t>.45){seen=1;state.step(.75)}}}
+  function size(){if(!host)return;const w=host.clientWidth,h=host.clientHeight;if(w===W&&h===HH)return;W=w;HH=h;R.setSize(w,h,false);const p=R.getPixelRatio();rt.setSize(Math.max(2,w*p|0),Math.max(2,h*p|0))}
+  function loop(now){raf=0;if(!mode)return;size();lx+=(mx-lx)*.05;ly+=(mY-ly)*.05;mode==='hold'?drawHold(now):drawNight(now);if(!document.hidden)raf=requestAnimationFrame(loop)}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode&&!raf)raf=requestAnimationFrame(loop)});
+  /* first compile happens while the page is still cheerful, so nothing hitches later */
+  setTimeout(()=>{try{R.compile(H,hCam);R.compile(N,cam)}catch(e){}},1500);
+  return{show(m,el,t){if(m==='hold')ht=t;else nt=t;if(mode!==m||host!==el){mode=m;host=el;el.prepend(cv);W=0}if(!raf)raf=requestAnimationFrame(loop)},hide(){mode='';},pos:()=>nt}
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lp=(a,b,t)=>a+(b-a)*t,root=document.documentElement;
+const mix=(a,b,t)=>'rgb('+[1,3,5].map(i=>Math.round(lp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),t)))+')';
+let calm=matchMedia('(prefers-reduced-motion:reduce)').matches,uid=0;
+
+/* Pip: one face, s from 0 (mascot) to 1 (the thing) */
+function face(s){
+  const id='m'+uid++,w=lp(27,80,s),c=lp(4,36,s),y=lp(116,122,s),top=lp(20,14,s),bot=top+lp(1,92,cl((s-.12)/.88)),open=s>.16;
+  const X=u=>100+lp(-w,w,u),q=(d,u)=>y-c+2*u*(1-u)*(d+c),M=`M${100-w} ${y-c}Q100 ${y+d2(top)} ${100+w} ${y-c}`;
+  function d2(d){return d}
+  const shape=M+`Q100 ${y+bot} ${100-w} ${y-c}Z`,n=Math.round(lp(8,26,s));let teeth='';
+  if(open)for(let i=0;i<n;i++){const u=(i+.5)/n,a=2*w/n,l=(q(bot,u)-q(top,u))*(s>.85?.36:.47),x=X(u)-a/2+.4;
+    teeth+=`<rect x="${x}" y="${q(top,u)-3}" width="${a-.8}" height="${l+3}" rx="${a*.3}"/><rect x="${x}" y="${q(bot,u)-l}" width="${a-.8}" height="${l+4}" rx="${a*.3}"/>`}
+  const er=lp(7,17,s),eh=lp(9,25,s),ex=lp(27,36,s),ey=lp(86,68,s),k=cl((s-.45)/.4);
+  const eye=x=>`<ellipse cx="${x}" cy="${ey}" rx="${er}" ry="${eh}" fill="${mix('#3a241c','#040203',s)}"/><circle cx="${x+lp(2,0,s)}" cy="${ey-lp(3,0,s)}" r="${lp(2.4,1.7,s)}" fill="#fff"/>`;
+  return `<defs><clipPath id="${id}"><path d="${shape}"/></clipPath><radialGradient id="g${id}" cx=".38" cy=".3" r=".8"><stop stop-color="${mix('#ffcf8a','#efe5d8',s)}"/><stop offset=".62" stop-color="${mix('#ffab74','#c9b7a6',s)}"/><stop offset="1" stop-color="${mix('#f58d5c','#3a2826',s)}"/></radialGradient></defs>
+  <ellipse cx="100" cy="100" rx="${lp(92,82,s)}" ry="${lp(92,99,s)}" fill="url(#g${id})"/>
+  <g fill="#f2694d" opacity="${.42*(1-s)}"><circle cx="50" cy="112" r="12"/><circle cx="150" cy="112" r="12"/></g>
+  <g fill="#2b1716" opacity="${k*.35}"><ellipse cx="${100-ex}" cy="${ey+4}" rx="25" ry="34"/><ellipse cx="${100+ex}" cy="${ey+4}" rx="25" ry="34"/></g>${eye(100-ex)}${eye(100+ex)}
+  ${open?`<path d="${shape}" fill="#120506"/><g clip-path="url(#${id})" fill="${mix('#fffaf2','#d8c69f',s)}">${teeth}</g><path d="${shape}" fill="none" stroke="${mix('#3a241c','#4d1414',s)}" stroke-width="${lp(3,1.6,s)}"/>`:`<path d="${M}" fill="none" stroke="#3a241c" stroke-width="5.5" stroke-linecap="round"/>`}
+  <path d="M112 4l-7 18 9 12-8 15M176 76l-17 5-6 12M28 140l14-3 5 10" fill="none" stroke="#2b1716" stroke-width="1.5" opacity="${k}"/>`}
+const svg=s=>`<svg viewBox="0 0 200 200" width="100%" aria-hidden="true">${face(s)}</svg>`;
+
+/* content */
+const row=(t,d='',c='',st='')=>`<button class="row ${c}" aria-pressed="false" style="${st}">${t}${d?`<small>${d}</small>`:''}</button>`;
+$('hl1').innerHTML=row('Wake up')+row('Shower')+row('Go to work')+row('Be nice to be around');
+$('steps').innerHTML=['Notice you need one','Stop doing the thing you’re doing','Mourn the thing you were doing','Take off the clothes that finally feel right','Be cold','Turn on the water. It’s loud','Too hot','Too cold','Wet, but only in some places','Shampoo smells like a headache','Did I wash my hair, or remember washing my hair?','Now be wet and also not in water','The towel. That towel','Damp inside the elbows','Clothes on damp skin','Hair dripping down the neck','Forgive everyone','It’s 7:52. You have a whole day to do'].map(x=>`<li>${x}</li>`).join('');
+$('ex').innerHTML=[['Hey! How are you?','Good thanks, you?','It isn’t a question. I know it isn’t a question. I still looked up the real answer before I put it away.'],
+['Good weekend?','Yeah, quiet one! You?','Laugh here. Shorter than that. Look at the eyes. Not for that long.'],
+['Oh, you know. Busy busy!','Ha, tell me about it','Do not let them tell me about it.'],
+['You seem a bit off today.','Just tired!','I’ve said tired so many times it’s started to mean something else.'],
+['Smile, it might never happen!','Haha','It’s on. I can feel it’s on. Is it not on?'],
+['There it is!','','I didn’t do that.']].map(([a,b,m])=>`<div class="ex"><div><q>${a}</q>${b?`<q>${b}</q>`:''}</div><p class="me">${m}</p></div>`).join('');
+const nzw=['hmmmmmmmmm','the light is buzzing','tk tk tk tk tk','someone’s keys','spoon in mug','two conversations','chewing','the collar','perfume','hmmmmmmmmm','a chair leg','the light','the call is in three minutes','tap tap tap','laughing, at what','the collar','a door that nearly shuts','hmmmmmmmmm','cold air on one arm','click','click','someone said my name','did someone say my name','paragraph two','paragraph two','chewing','THE LIGHT','the call is in two minutes','spoon','hmmmmmmmmmmmmmm','fix your face','paragraph two','keys','keys','THE COLLAR','are they looking','click','fix your face','click','HMMMMMMMMMMMM','paragraph','fix your face','the','the','the call is now','FIX YOUR FACE'];
+$('nz').innerHTML=nzw.map((t,i)=>{const near=i/nzw.length,a=i*2.399,r=lp(46,6,near);return `<span style="left:${50+Math.cos(a)*r}%;top:${52+Math.sin(a)*r*.9}%;--r:${((i*37)%17)-8}deg;font-size:${lp(17,17+((i*29)%62),near)}px${/[A-Z]{3}/.test(t)?';color:#b3271a':''}">${t}</span>`}).join('');
+$('rv').innerHTML=[['You don’t look autistic!','Someone being nice',0],['Everyone’s a little bit autistic, though.','Someone being nice',-.4],['But you’re so good with people.','Someone who has met the face',.6],['You were fine yesterday.','Someone who has met the face',-1],['Have you tried going for a walk?','Everyone, in turn',1.4],['You just need to put yourself out there.','Everyone, in turn',-2],['I like you better like this.','Someone talking to the face',2.6],['I like you better like this.','The face',-3.4]].map(([a,b,r])=>`<figure class="card" style="transform:rotate(${r}deg)"><blockquote>${a}</blockquote><figcaption>${b}</figcaption></figure>`).join('');
+const L=['Reply to Mum|Today','Put the washing on|Today','Eat something with a colour|Today','Move the washing|Yesterday','Reply to Mum|Yesterday','Rewash the washing|3 days','Open the letter|1 week','Find out if the letter is bad|1 week','Reply to Mum|9 days','Think of a reason for not replying|9 days','Ring the doctor. On the phone. With your voice|2 months','Practise ringing the doctor|2 months','Be on hold|2 months','Say it’s fine, it’s not urgent|2 months','Reply to Mum|2 weeks','Wash the one bowl|Overdue','Cancel on them nicely|Overdue','Miss them|Overdue','Like the things you like|Overdue','Remember which things those were|Overdue','Reply to Mum|3 weeks','Open the curtains|Overdue','Go to bed|Overdue','Get out of bed|Overdue','Go to bed|Overdue','Turn off the light in the hall|Overdue','Reply to Mum|5 weeks','Turn off the light in the hall|Again','Be less|Overdue','Be more|Overdue','Explain it in a way that doesn’t worry anyone|Overdue','Check the hall|Tonight','Reply to Mum|Done','Find out who replied to Mum|Tonight','Read what it said to her|Tonight','“Doing great! 😊”'.replace(' 😊',' :)')+'|Sent','That isn’t how I type|Tonight','Turn off the light in the hall|Again','Hang up your coat|Tonight','Hang up your face|Tonight','Look at the hook|Tonight','The hook is empty|Now','Check the hall|Now','Do not check the hall|Now','It has your coat on|Now','It’s practising|Now','“Good thanks, you?”|Now','“Good thanks, you?”|Now','“Good thanks, you?”|Now','Go to bed|Now','Shut the door|Now','Shut the door|Now','Shut the door|Now'];
+$('ls').innerHTML=L.map((l,i)=>{const[t,d]=l.split('|'),k=i/L.length,h=i>30;return row(t,d,h?'h':'',`--g:${lp(8,h?46:16,k*k)}px;--f:${h?lp(18,34,(i-30)/23):17}px;--x:${h?((i*53)%7)*4:0}px`)}).join('');
+const pu=[['Hi! You’ve been quiet lately.',.35],['Your friends say you’re doing great!',.45],['We went to work for you today. Nobody noticed.',.55],['We rang your mum. She said you sounded so much better.',.62],['We laughed at the right places.',.7],['They like us better like this.',.78],['Why are you making that sound? Everyone’s asleep.',.85],['You left your face out. We’ve been keeping it warm.',.9],['Just the corners. Just lift the corners.',.95],['Look up.',1]];
+$('fin').innerHTML=row('Take the face off')+row('Water, if I feel like it')+row('Tell one person the real answer. Not tonight');$('fin').firstChild.setAttribute('aria-pressed','true');
+document.querySelectorAll('.pip[data-s]').forEach(e=>e.innerHTML=svg(+e.dataset.s));
+document.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const on=r.getAttribute('aria-pressed')!=='true';r.setAttribute('aria-pressed',on);
+  if(on&&r.closest('#ls'))setTimeout(()=>{r.setAttribute('aria-pressed','false');if(!r.dataset.x){r.dataset.x=1;const n=r.cloneNode(true);n.firstChild.textContent='Do it properly this time';n.dataset.x=1;r.after(n)}},1100)});
+
+/* scenes */
+const set=(e,t)=>{if(e.textContent!==t)e.textContent=t},pick=(a,t)=>a[Math.max(0,Math.min(a.length-1,Math.floor(t*a.length)))];
+const nzs=[...$('nz').children];
+const days=[['Tuesday','Just resting my eyes.'],['Tuesday','I’ll get up when the light reaches the door.'],['Tuesday','The light reached the door.'],['Tuesday','It isn’t sadness. Sadness would be something.'],['Tuesday','Four people have asked if I’m okay. I owe four answers.'],['Tuesday','I know what I like. It’s all in the next room.'],['Tuesday','I shut that door.'],['Tuesday','I know I shut that door.'],['Tuesday?','It isn’t angry. It just wants to know when we’re going back to work.'],['Tuesday','It’s learned to stand still from watching me.'],['Tuesday','If I don’t look at it, it can’t ask me how I am.'],['Tuesday','It’s closer when I’m tired.'],['Tuesday','I’m always tired.'],['Tuesday','How are you?']];
+const hq=[['Why are you so quiet?','I’m listening to all of it.'],['Did something happen?','No. That’s the hard part to explain.'],['Are you upset with me?','This is just what it looks like when nobody’s driving.'],['Can’t you just be normal for one hour?','I was. I was for eleven.'],['Where did you go?','Down the hall. It’s quieter down the hall.'],['Why won’t you look at me?','Don’t.'],['Who’s been answering for you?','Don’t turn around.'],['Who did you think was smiling?','']];
+const mt=['You held it all day.','It held on, too.','They’re all so pleased with you.','Come on.','Smile.','Smile.','',''];
+const S={
+ noise(t){const k=calm?t*.45:t;nzs.forEach((e,i)=>{const a=(i+1)/(nzs.length+2)*.82;e.style.opacity=cl((k-a)*14)*lp(.7,1,i/nzs.length)});$('mail').style.opacity=1;
+  set($('nzc'),pick(['One email. I can do one email.','Paragraph two.','Hi, could you read. Hi, could you.','Paragraph two. Paragraph.','Nobody else has looked up. Nobody else can hear the light.','Sure, happy with it!'],t))},
+ hold(t){const s=(calm?.5:.8)*Math.pow(t,1.2);if(G)G.show('hold',$('hold').firstElementChild,t);else $('hf').innerHTML=svg(.1+s);const m=Math.round(t*672);set($('holdn'),`${m/60|0} h ${String(m%60).padStart(2,'0')} m`);
+  set($('holdc'),pick(['You’re doing so well.','Up a bit at the corners.','My cheeks hurt.','Nobody can tell. That’s the good news and the bad news.','I stopped a while ago. I stopped smiling a while ago.','Then who’s'],t));$('hf').parentNode.style.background=mix('#c9ada0','#8c675d',t)},
+ night(t){const el=$('night').querySelector('.pin');if(G)G.show('night',el,t);else{$('nf').style.width=lp(8,calm?20:130,t*t)+'vmin';$('nf').innerHTML=svg(+lp(.4,1,t).toFixed(2));$('nf').style.opacity=1-cl((t-.94)*20)}
+  const[d,c]=t<.34?pick(days,t/.34):['',''],[a,b]=t>.4&&t<.632?pick(hq,(t-.42)/.212):['',''];set($('day'),d);set($('dc'),t>=.345&&t<.395?'It’s gone. It took my coat.':c);set($('hq'),a);set($('ha'),b);
+  const n=t>.65&&t<.83?Math.min(9,Math.floor((t-.65)/.018)):-1;$('pc').style.visibility=n<0?'hidden':'visible';if(n>=0){set($('pt'),pu[n][0]);$('pc').className=n%2?'r':''}
+  set($('mt'),t>.835&&t<.93?pick(mt,(t-.835)/.095):'')}};
+let G=null;
+const secs=[...document.querySelectorAll('[data-t]')],scenes=[...document.querySelectorAll('[data-scene]')];let cur,tick=0,p=0,idle,turned=0,A;
+function frame(){let gl=0;tick=0;const vh=innerHeight,y=scrollY;p=cl(y/(root.scrollHeight-vh));
+  for(const e of scenes){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<vh){S[e.dataset.scene](cl(-r.top/(r.height-vh)));if(e.id==='hold'||e.id==='night')gl=1}}if(G&&!gl)G.hide();
+  const n=secs.filter(e=>e.getBoundingClientRect().top<vh*.5).pop()||secs[0];
+  if(n!==cur){cur=n;const[b,i]=n.dataset.n.split(',');$('nav').style.setProperty('--nb',b);$('nav').style.setProperty('--ni',i);set($('clk'),n.dataset.t);set($('bt'),n.dataset.b+'%');$('bat').style.setProperty('--b',n.dataset.b+'%');snd()}
+  const at=secs.indexOf(cur),dark=at>=7&&at<=11;$('grain').style.opacity=dark?[.05,.08,.07,.08,.09][at-7]:at===6?.04:0;
+  if(at>=8&&!turned){turned=1;set($('h'),'You said you were fine this morning.');set($('hl'),'Going back up won’t make it morning again. Pip tried.');set($('go'),'Smile');document.querySelector('#pic .pip').innerHTML=svg(.72)}
+  $('creep').classList.remove('on');clearTimeout(idle);
+  if(!calm&&(at===4||at===5||at===7||at===8))idle=setTimeout(()=>{$('creep').innerHTML=svg([,,,,.25,.35,,.55,.7][at]);void $('creep').offsetWidth;$('creep').classList.add('on')},4500)}
+const q=()=>{tick||(tick=requestAnimationFrame(frame))};
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+
+/* sound: made in the browser, only after a click */
+function snd(){if(!A)return;const i=secs.indexOf(cur),T=A.c.currentTime,g=(n,v,s=2)=>{n.gain.cancelScheduledValues(T);n.gain.setTargetAtTime(v*(calm?.35:1),T,s)};
+  g(A.hum,[0,.01,.015,.02,.09,.03,.05,.04,.06,.05,.08,.07,.1,0,0][i]||0);g(A.buz,[0,0,0,.002,.014,.003,.006,.004,.003,0,.006,.003,.004,0,0][i]||0);g(A.br,[0,0,0,0,0,0,.01,0,.01,.03,.05,.09,.16,0,0][i]||0,i>=13?.05:3);g(A.low,[0,0,0,0,.02,.02,.06,.07,.1,.13,.2,.22,.3,0,0][i]||0,i>=13?.05:2)}
+function step(v){if(!A||A.c.state!=='running')return;const c=A.c,T=c.currentTime,o=c.createOscillator(),n=c.createGain();o.frequency.setValueAtTime(82,T);o.frequency.exponentialRampToValueAtTime(38,T+.16);n.gain.setValueAtTime(0,T);n.gain.linearRampToValueAtTime(.3*v*(calm?.3:1),T+.012);n.gain.exponentialRampToValueAtTime(.001,T+.3);o.connect(n).connect(c.destination);o.start();o.stop(T+.32)}
+$('snd').onclick=()=>{if(!A){const c=new(window.AudioContext||webkitAudioContext)(),mk=(f,t)=>{const g=c.createGain();g.gain.value=0;g.connect(c.destination);f.forEach(h=>{const o=c.createOscillator();o.type=t;o.frequency.value=h;o.connect(g);o.start()});return g};A={c,hum:mk([60,120.4],'sine'),buz:mk([120,2410,3617],'triangle'),low:mk([41,43.3,58.6],'sine')};const nb=c.createBuffer(1,c.sampleRate*3,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=c.createBufferSource(),bp=c.createBiquadFilter(),sw=c.createGain(),lf=c.createOscillator(),ld=c.createGain();ns.buffer=nb;ns.loop=true;bp.type='bandpass';bp.frequency.value=620;bp.Q.value=1.1;sw.gain.value=.5;lf.frequency.value=.23;ld.gain.value=.5;lf.connect(ld).connect(sw.gain);A.br=c.createGain();A.br.gain.value=0;ns.connect(bp).connect(sw).connect(A.br).connect(c.destination);ns.start();lf.start()}
+  const on=$('snd').getAttribute('aria-pressed')!=='true';on?A.c.resume():A.c.suspend();$('snd').setAttribute('aria-pressed',on);set($('snd'),on?'Sound on':'Sound off');snd()};
+function setCalm(v){calm=v;root.classList.toggle('calm',v);$('calm').setAttribute('aria-pressed',v);set($('calm'),v?'Turned down':'Turn it down');snd();q()}
+$('calm').onclick=()=>setCalm(!calm);$('go').onclick=()=>$('shower').scrollIntoView({behavior:calm?'auto':'smooth'});
+try{G=make3D({calm:()=>calm,step})}catch(e){console.warn(e);G=null}
+if(!G)S.hold(0);S.noise(0);setCalm(calm);frame();
+}
+</script>
+</body></html>
